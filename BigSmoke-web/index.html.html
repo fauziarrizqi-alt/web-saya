@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BIG SMOKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c0b;--panel:#131715;--line:rgba(255,255,255,.09);--green:#b7ff37;--text:#f3f4f2;--muted:#8a918b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:96px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(500px 300px at 85% -5%,rgba(183,255,55,.12),transparent 70%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;position:relative}
+h1,h2,h3,.brand-name{font-family:'Archivo',sans-serif}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--green);color:#0a0c0b;display:grid;place-items:center;font:900 22px 'Archivo';transform:rotate(-4deg)}
+.brand-name{font-weight:900;font-size:19px;letter-spacing:1px}.brand-name span{color:var(--green)}
+.badge{border:1px solid var(--line);background:var(--panel);color:var(--green);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:600}
+
+/* page */
+.page{padding:8px 20px 20px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.title{font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-1px}
+.title em{font-style:normal;color:var(--green)}
+.lead{color:var(--muted);font-size:14px;line-height:1.7;margin-top:12px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px}
+.sec h2{font-size:17px}.sec small{color:var(--muted);font-size:12px}
+
+/* hero */
+.hero{margin-top:10px;padding:30px 22px;border-radius:26px;border:1px solid rgba(183,255,55,.15);background:linear-gradient(150deg,#1a211c,#0e110f);position:relative;overflow:hidden}
+.hero h1{font-size:52px;line-height:.95;font-weight:900;letter-spacing:-2px}
+.hero h1 span{color:var(--green);display:block}
+.hero p{color:#a3aaa4;font-size:14px;line-height:1.7;margin-top:16px;max-width:260px}
+.hero .smoke{position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,55,.22),transparent 65%);filter:blur(8px);animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-30px,-24px) scale(1.2)}}
+.btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;position:relative}
+.btn{padding:13px 18px;border-radius:12px;font-weight:700;font-size:13px;display:inline-block}
+.btn.p{background:var(--green);color:#0a0c0b}.btn.o{border:1px solid var(--line)}
+
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick a,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.quick a{padding:16px 12px;transition:border-color .2s}
+.quick a:hover{border-color:var(--green)}
+.quick b{font-size:22px;display:block;margin-bottom:10px;color:var(--green)}
+.quick span{font-size:13px;font-weight:600}
+
+/* search */
+.search{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:20px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font-size:14px}
+.search i{color:var(--green);font-style:normal}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:block;transition:transform .2s,border-color .2s}
+.pc:hover{border-color:var(--green)}.pc:active{transform:scale(.98)}
+.ph{height:130px;background:#181d1a;display:grid;place-items:center;color:#4b544d;font-size:28px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pi{padding:13px}
+.pi small{color:var(--green);font-size:11px;font-weight:600}
+.pi h3{font-size:15px;margin-top:5px}
+.pi p{color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}
+.pi .pr{color:var(--text);font-weight:700;font-size:13px;margin-top:8px}
+.back{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.empty{grid-column:1/-1;color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+
+/* price accordion */
+.acc{border:1px solid var(--line);background:var(--panel);border-radius:16px;margin-top:10px;overflow:hidden}
+.acc button{width:100%;display:flex;align-items:center;gap:12px;padding:15px;text-align:left}
+.acc .ic{width:42px;height:42px;border-radius:12px;background:#1c231e;display:grid;place-items:center;color:var(--green)}
+.acc h3{flex:1;font-size:15px}
+.acc .ar{color:var(--green);transition:transform .25s}
+.acc.open .ar{transform:rotate(90deg)}
+.acc .pn{display:none;padding:0 15px 12px}
+.acc.open .pn{display:block}
+.pn li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:13px}
+.pn li b{color:var(--green);white-space:nowrap}
+
+/* info cards */
+.card{padding:16px;margin-top:12px;display:flex;gap:14px;align-items:center}
+.card .ic{width:44px;height:44px;border-radius:13px;background:#1c231e;display:grid;place-items:center;font-size:18px;color:var(--green);flex-shrink:0;font-weight:700}
+.card h3{font-size:14px}.card p{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
+.card .go{margin-left:auto;color:var(--green)}
+.about{margin-top:20px;padding:22px;border-radius:22px;background:linear-gradient(140deg,#1a211c,#111412);border:1px solid var(--line)}
+.about h2{font-size:38px;line-height:.95;font-weight:900;color:var(--green);letter-spacing:-1.5px}
+.about p{color:#a0a7a1;font-size:14px;line-height:1.75;margin-top:14px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.vals div{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.vals b{color:var(--green);font-size:18px}.vals h4{font-size:14px;margin-top:8px}.vals p{color:var(--muted);font-size:12px;margin-top:4px}
+.note{margin-top:24px;padding:18px;border-radius:18px;background:#171c19;border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.note b{color:var(--text);display:block;font-size:14px;margin-bottom:4px;font-family:'Archivo'}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.8;padding:10px 20px 20px}
+
+/* nav */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:50;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(12,14,13,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#6f776f;font-size:11px;font-weight:600}
+nav a span{font-size:18px;height:22px}
+nav a.on{color:var(--green)}
+
+/* age gate */
+#gate{position:fixed;inset:0;z-index:99;background:rgba(6,8,7,.97);display:none;place-items:center;padding:24px}
+#gate.show{display:grid}
+.gb{max-width:340px;text-align:center}
+.gb .logo{margin:0 auto 22px;width:56px;height:56px;font-size:30px;border-radius:16px}
+.gb h2{font-size:30px;font-weight:900;letter-spacing:-1px}
+.gb p{color:var(--muted);font-size:14px;line-height:1.7;margin:12px 0 24px}
+.gb .btn{width:100%;margin-top:10px;text-align:center}
+button.pc{width:100%;color:inherit}
+.ph svg{width:80%;height:100%}.acc .ic svg{width:30px;height:30px}
+.pi p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#modal{position:fixed;inset:0;z-index:90;display:none}
+#modal.show{display:block}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#101412;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+.x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);z-index:2}
+.mimg{height:210px;border-radius:18px;background:#181d1a;display:grid;place-items:center;overflow:hidden}
+.mimg svg{height:100%;width:70%}.mimg img{width:100%;height:100%;object-fit:cover}
+.mk{display:block;color:var(--green);font-size:12px;font-weight:600;margin-top:16px}
+.sheet h2{font-size:24px;margin-top:4px;letter-spacing:-.5px}
+.mp{font:900 22px 'Archivo';color:var(--green);margin-top:8px}
+.ms{color:var(--muted);font-size:13px;margin-top:6px}
+.md{font-size:14px;line-height:1.75;margin:14px 0 20px;color:#cfd4cf}
+.sheet .btn{display:block;text-align:center}
+.mn{color:var(--muted);font-size:11px;text-align:center;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ALUR 1: Verifikasi umur -->
+<div id="gate">
+  <div class="gb">
+    <div class="logo">B</div>
+    <h2>Khusus 18+</h2>
+    <p>Produk vape mengandung nikotin yang bersifat adiktif. Situs ini hanya untuk perokok dewasa.</p>
+    <button class="btn p" id="yes">Saya 18 tahun ke atas</button>
+    <a class="btn o" href="https://www.google.com">Saya belum 18</a>
+  </div>
+</div>
+
+<div id="modal"><div class="ov" data-close></div><div class="sheet"><button class="x" data-close aria-label="Tutup">✕</button><div id="mb"></div></div></div>
+
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/home">
+      <div class="logo">B</div>
+      <div class="brand-name">BIG <span>SMOKE</span></div>
+    </a>
+    <div class="badge">18+</div>
+  </header>
+
+  <main id="view" class="page"></main>
+
+  <footer>
+    <b style="color:#fff;letter-spacing:2px">BIG <span style="color:var(--green)">SMOKE</span></b><br>
+    © 2026 BIG SMOKE · Khusus dewasa. Nikotin bersifat adiktif.
+  </footer>
+
+  <nav id="nav">
+    <a href="#/home" data-k="home"><span>⌂</span>Home</a>
+    <a href="#/produk" data-k="produk"><span>▣</span>Produk</a>
+    <a href="#/harga" data-k="harga"><span>＄</span>Harga</a>
+    <a href="#/tentang" data-k="tentang"><span>✦</span>Tentang</a>
+    <a href="#/kontak" data-k="kontak"><span>☏</span>Kontak</a>
+    <a href="#/lainnya" data-k="lainnya"><span>☰</span>Lainnya</a>
+  </nav>
+</div>
+
+<script>
+/* ============================================================
+   EDIT DATA DI SINI (produk + harga jadi satu)
+   foto: isi path gambar, contoh "img/oxva.jpg" — kosongkan jika belum ada
+   harga: ubah sesuai harga asli toko
+   ============================================================ */
+const DATA = {
+  cartridge:{nama:"Cartridge",desc:"Cartridge & replacement pod untuk berbagai device.",items:[
+    {n:"Cartridge Oxva Xlim V3",s:"0.6Ω / 0.8Ω • Top Fill",h:"Rp 35.000",f:"",d:"Cartridge pengganti untuk seri Oxva Xlim. Pengisian dari atas sehingga praktis, tersedia resistansi 0.6Ω untuk uap tebal dan 0.8Ω untuk rasa lebih pekat."},
+    {n:"Cartridge Uwell Caliburn G3",s:"0.6Ω / 0.9Ω • 2.5ml",h:"Rp 40.000",f:"",d:"Kapasitas 2.5ml dengan koil mesh yang menjaga rasa tetap konsisten. Cocok untuk device Uwell Caliburn G3 dan pemakaian harian."},
+    {n:"Cartridge Foom Pod X",s:"0.8Ω • Refillable",h:"Rp 35.000",f:"",d:"Pod isi ulang 0.8Ω yang hemat, mudah dibongkar dan dibersihkan. Pas untuk pengguna yang suka ganti-ganti liquid."}]},
+  pod:{nama:"Pod Device",desc:"Pod system ringkas untuk dipakai sehari-hari.",items:[
+    {n:"Oxva Xlim Pro 2",s:"30W Max • 1300mAh",h:"Rp 250.000",f:"",d:"Pod system ramping dengan daya hingga 30W dan baterai 1300mAh. Ada layar kecil dan pengisian cepat via Type-C."},
+    {n:"Vaporesso XROS 4",s:"Corex 2.0 • Adjustable Airflow",h:"Rp 250.000",f:"",d:"Memakai teknologi Corex 2.0 dengan aliran udara yang bisa diatur, jadi sensasi hisapan bisa disesuaikan dari ketat ke longgar."},
+    {n:"Foom Pod Y",s:"Compact • Type-C",h:"Rp 180.000",f:"",d:"Desain kompak yang muat di saku. Pengisian Type-C dan operasi sederhana, cocok untuk pemula."}]},
+  mod:{nama:"Mod Device",desc:"Box mod & AIO bertenaga tinggi.",items:[
+    {n:"Centaurus M200",s:"Dual 18650 • 200W Max",h:"Rp 450.000",f:"",d:"Box mod dua baterai 18650 dengan daya sampai 200W. Layar jelas, bodi kokoh, cocok untuk pengguna berpengalaman. Baterai dijual terpisah."},
+    {n:"Geekvape Aegis Legend 3",s:"IP68 • Smart Lock",h:"Rp 450.000",f:"",d:"Tahan air, debu, dan benturan dengan sertifikasi IP68. Fitur Smart Lock mencegah menyala tanpa sengaja saat dibawa. Baterai dijual terpisah."}]},
+  liquid:{nama:"Liquid",desc:"Freebase, Salt Nic, dan Pods Friendly.",items:[
+    {n:"Oat Drips V1",s:"Freebase • 60ml • 3mg / 6mg",h:"Rp 120.000",f:"",d:"Liquid freebase 60ml rasa oat creamy yang gurih manis. Cocok untuk mod device. Pilih kadar nikotin 3mg atau 6mg."},
+    {n:"Foom Icy Berry",s:"Salt Nic • 30ml • 30mg",h:"Rp 105.000",f:"",d:"Salt nic 30ml perpaduan buah beri dan sensasi dingin. Cocok untuk pod device, sensasi throat hit lebih halus."},
+    {n:"Lunar Sweet Mango",s:"Pods Friendly • 30ml • 15mg",h:"Rp 105.000",f:"",d:"Rasa mangga manis yang segar, diformulasikan aman untuk koil pod. Kadar nikotin 15mg."}]},
+  cotton:{nama:"Cotton",desc:"Kapas untuk daya serap maksimal.",items:[
+    {n:"Cotton Bacon Prime",s:"10 Strips • Organic Cotton",h:"Rp 45.000",f:"",d:"Kapas organik 10 lembar yang menyerap liquid dengan cepat dan tidak meninggalkan rasa. Favorit untuk rebuild koil."},
+    {n:"Holy Fiber",s:"Cellulose Fiber • High Heat",h:"Rp 45.000",f:"",d:"Serat selulosa tahan panas tinggi. Tidak mudah gosong dan menjaga rasa tetap bersih lebih lama."}]},
+  accessories:{nama:"Accessories",desc:"Baterai, lanyard, dan perlengkapan.",items:[
+    {n:"Baterai Sony VTC6",s:"18650 • 3000mAh • 30A",h:"Rp 75.000",f:"",d:"Baterai 18650 asli dengan kapasitas 3000mAh dan arus 30A. Awet dan stabil untuk mod device. Gunakan charger yang sesuai."},
+    {n:"Lanyard Big Smoke",s:"Universal Ring 13mm & 20mm",h:"Rp 25.000",f:"",d:"Tali leher resmi Big Smoke dengan ring universal 13mm dan 20mm, muat untuk sebagian besar pod dan mod."}]}
+};
+const KONTAK = {ig:"@BigSmoke_ind", igUrl:"https://instagram.com/BigSmoke_ind", wa:"0812-1153-3542", waNum:"6281211533542", tel:"0813-1761-5046"};
+
+/* ---------- helper ---------- */
+const $ = s => document.querySelector(s);
+const PAL=['#b7ff37','#37e0ff','#ff7a45','#c08bff','#ffd23d'];
+const SHAPES={
+ cartridge:c=>`<rect x="44" y="12" width="12" height="10" rx="3" fill="${c}"/><rect x="36" y="22" width="28" height="62" rx="7" fill="#1c231e" stroke="${c}" stroke-width="2"/><rect x="40" y="52" width="20" height="28" rx="4" fill="${c}" opacity=".45"/>`,
+ pod:c=>`<rect x="40" y="9" width="20" height="11" rx="4" fill="${c}"/><rect x="29" y="20" width="42" height="68" rx="13" fill="#1c231e" stroke="${c}" stroke-width="2"/><rect x="39" y="30" width="22" height="26" rx="5" fill="${c}" opacity=".35"/><circle cx="50" cy="72" r="6" fill="none" stroke="${c}" stroke-width="2"/>`,
+ mod:c=>`<rect x="26" y="12" width="48" height="78" rx="9" fill="#1c231e" stroke="${c}" stroke-width="2"/><rect x="34" y="21" width="32" height="18" rx="3" fill="${c}" opacity=".4"/><circle cx="50" cy="62" r="9" fill="none" stroke="${c}" stroke-width="2.5"/><rect x="36" y="78" width="10" height="4" rx="2" fill="${c}"/><rect x="54" y="78" width="10" height="4" rx="2" fill="${c}"/>`,
+ liquid:c=>`<rect x="41" y="8" width="18" height="13" rx="3" fill="${c}"/><rect x="45" y="21" width="10" height="9" fill="#1c231e" stroke="${c}" stroke-width="1.5"/><rect x="31" y="30" width="38" height="60" rx="9" fill="#1c231e" stroke="${c}" stroke-width="2"/><rect x="37" y="48" width="26" height="22" rx="3" fill="${c}" opacity=".4"/>`,
+ cotton:c=>`<g transform="rotate(-8 50 50)"><rect x="24" y="22" width="52" height="16" rx="5" fill="#e9ece8"/><rect x="24" y="42" width="52" height="16" rx="5" fill="#d5dad5"/><rect x="24" y="62" width="52" height="16" rx="5" fill="#e9ece8"/><rect x="24" y="42" width="8" height="16" rx="3" fill="${c}"/></g>`,
+ accessories:c=>`<rect x="44" y="12" width="12" height="9" rx="2" fill="${c}"/><rect x="34" y="21" width="32" height="68" rx="6" fill="#1c231e" stroke="${c}" stroke-width="2"/><path d="M53 36 L43 58 H50 L47 76 L58 52 H51 Z" fill="${c}"/>`
+};
+const art=(t,i=0)=>{const c=PAL[i%PAL.length];return `<svg viewBox="0 0 100 100" role="img" aria-label="${t}"><circle cx="50" cy="52" r="36" fill="${c}" opacity=".09"/>${(SHAPES[t]||SHAPES.pod)(c)}</svg>`};
+const img = (f,n,t,i) => f ? `<img src="${f}" alt="${n}">` : art(t,i);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keys = Object.keys(DATA);
+
+const cardHTML=(k,i)=>{const it=DATA[k].items[i];return `<button class="pc" data-cat="${k}" data-idx="${i}" style="text-align:left">
+  <div class="ph">${img(it.f,esc(it.n),k,i)}</div>
+  <div class="pi"><small>${DATA[k].nama}</small><h3>${esc(it.n)}</h3><p>${esc(it.s)}</p><div class="pr">${it.h}</div></div></button>`};
+
+/* ---------- halaman ---------- */
+const pages = {
+  home: () => `
+    <section class="hero">
+      <div class="smoke"></div>
+      <h1>BIG<span>SMOKE.</span></h1>
+      <p>Vape store untuk perokok dewasa. Device, cartridge, dan liquid pilihan.</p>
+      <div class="btns"><a class="btn p" href="#/produk">Lihat produk</a><a class="btn o" href="#/tentang">Tentang kami</a></div>
+    </section>
+    <div class="sec"><h2>Jelajahi</h2></div>
+    <div class="quick">
+      <a href="#/produk"><b>▣</b><span>Produk</span></a>
+      <a href="#/harga"><b>＄</b><span>Harga</span></a>
+      <a href="#/kontak"><b>☏</b><span>Kontak</span></a>
+    </div>
+    <div class="sec"><h2>Produk populer</h2><small><a href="#/produk">Semua</a></small></div>
+    <div class="grid">${[['pod',0],['liquid',0],['mod',0],['cartridge',0]].map(([k,i])=>cardHTML(k,i)).join('')}</div>`,
+
+  produk: () => `
+    <h1 class="title">Kategori<br><em>produk.</em></h1>
+    <p class="lead">Pilih kategori untuk melihat item.</p>
+    <label class="search"><i>⌕</i><input id="q" type="search" placeholder="Cari kategori…"></label>
+    <div class="sec"><h2>Semua kategori</h2><small>${keys.length} kategori</small></div>
+    <div class="grid" id="cats">${keys.map(k=>`
+      <a class="pc" href="#/produk/${k}" data-n="${DATA[k].nama.toLowerCase()}">
+        <div class="ph">${art(k,keys.indexOf(k))}</div>
+        <div class="pi"><small>${DATA[k].items.length} item</small><h3>${DATA[k].nama}</h3><p>${DATA[k].desc}</p></div>
+      </a>`).join('')}<p class="empty" hidden>Kategori tidak ditemukan.</p></div>`,
+
+  kategori: k => {
+    const d = DATA[k];
+    if(!d) return `<a class="back" href="#/produk">← Kembali</a><h1 class="title">Kategori tidak <em>ditemukan.</em></h1>`;
+    return `<a class="back" href="#/produk">← Semua kategori</a>
+      <h1 class="title">${d.nama}<em>.</em></h1>
+      <p class="lead">${d.desc}</p>
+      <label class="search"><i>⌕</i><input id="q" type="search" placeholder="Cari di ${d.nama}…"></label>
+      <div class="sec"><h2>Daftar item</h2><small id="cnt"></small></div>
+      <div class="grid" id="items"></div>
+      <a class="btn p" href="#/harga" style="margin-top:24px">Lihat semua harga</a>`;
+  },
+
+  harga: () => `
+    <h1 class="title">Info<br><em>harga.</em></h1>
+    <p class="lead">Ketuk kategori untuk melihat daftar harga.</p>
+    <div class="sec"><h2>Daftar harga</h2><small>${keys.length} kategori</small></div>
+    ${keys.map(k=>`
+      <div class="acc"><button aria-expanded="false"><div class="ic">${art(k,keys.indexOf(k))}</div><h3>${DATA[k].nama}</h3><span class="ar">›</span></button>
+        <ul class="pn">${DATA[k].items.map(i=>`<li><span>${i.n}</span><b>${i.h}</b></li>`).join('')}</ul></div>`).join('')}
+    <div class="note"><b>Catatan</b>Harga dan stok dapat berubah sewaktu-waktu tanpa pemberitahuan.</div>`,
+
+  tentang: () => `
+    <h1 class="title">Dibangun di atas<br><em>kualitas.</em></h1>
+    <p class="lead">Lebih dari sekadar toko vape — ruang kurasi untuk pengguna dewasa.</p>
+    <div class="about"><h2>BIG<br>SMOKE.</h2>
+      <p>BIG SMOKE hadir sebagai ruang kurasi perangkat vape, cartridge, dan liquid pilihan dengan standar kualitas terbaik.</p>
+      <p>Kami mengutamakan keaslian produk, transparansi informasi, dan pengalaman belanja yang nyaman bagi pengguna dewasa.</p></div>
+    <div class="vals">
+      <div><b>✓</b><h4>Original</h4><p>100% asli & tersegel.</p></div>
+      <div><b>✦</b><h4>Terkurasi</h4><p>Device & rasa pilihan.</p></div>
+      <div><b>◉</b><h4>Terpercaya</h4><p>Info jelas, harga jujur.</p></div>
+      <div><b>18+</b><h4>Bertanggung jawab</h4><p>Khusus dewasa.</p></div>
+    </div>`,
+
+  kontak: () => `
+    <h1 class="title">Hubungi<br><em>kami.</em></h1>
+    <p class="lead">Kontak resmi dan media sosial BIG SMOKE.</p>
+    <div class="sec"><h2>Media sosial</h2></div>
+    <a class="card" href="${KONTAK.igUrl}" target="_blank" rel="noopener"><div class="ic">◎</div><div><h3>Instagram</h3><p>${KONTAK.ig}</p></div><span class="go">↗</span></a>
+    <a class="card" href="https://wa.me/${KONTAK.waNum}" target="_blank" rel="noopener"><div class="ic">◉</div><div><h3>WhatsApp</h3><p>${KONTAK.wa}</p></div><span class="go">↗</span></a>
+    <a class="card" href="tel:${KONTAK.tel.replace(/-/g,'')}"><div class="ic">☏</div><div><h3>Telepon</h3><p>${KONTAK.tel}</p></div><span class="go">↗</span></a>`,
+
+  lainnya: () => `
+    <h1 class="title">Info<br><em>lainnya.</em></h1>
+    <p class="lead">Kebijakan dan informasi toko.</p>
+    <div class="card"><div class="ic">✓</div><div><h3>Produk 100% original</h3><p>Semua device, cartridge, dan liquid asli dan tersegel.</p></div></div>
+    <div class="card"><div class="ic">◷</div><div><h3>Jam operasional</h3><p>Setiap hari • 11:00 – 23:00 WIB</p></div></div>
+    <div class="card"><div class="ic">⇄</div><div><h3>Stok & harga</h3><p>Dapat berubah sewaktu-waktu tanpa pemberitahuan.</p></div></div>
+    <div class="card"><div class="ic">18+</div><div><h3>Kebijakan usia</h3><p>Hanya untuk 18 tahun ke atas. Verifikasi KTP dapat berlaku.</p></div></div>`
+};
+
+/* ---------- router (ALUR 2: navigasi antar halaman) ---------- */
+function route(){
+  const [ , page='home', sub ] = (location.hash || '#/home').split('/');
+  const view = $('#view');
+  view.innerHTML = page==='produk' && sub ? pages.kategori(sub) : (pages[page]||pages.home)();
+  view.style.animation='none'; view.offsetHeight; view.style.animation='';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.k===(pages[page]?page:'home')));
+  window.scrollTo(0,0);
+  document.title = 'BIG SMOKE | ' + (page[0].toUpperCase()+page.slice(1));
+
+  if(page==='produk' && !sub){            // cari kategori
+    const cards=[...document.querySelectorAll('#cats .pc')], none=$('#cats .empty');
+    $('#q').addEventListener('input',e=>{
+      const v=e.target.value.toLowerCase().trim(); let n=0;
+      cards.forEach(c=>{const ok=c.dataset.n.includes(v);c.style.display=ok?'':'none';n+=ok});
+      none.hidden=n>0;
+    });
+  }
+  if(page==='produk' && sub && DATA[sub]){ // daftar item + cari
+    const draw=list=>{
+      $('#cnt').textContent=list.length+' item';
+      $('#items').innerHTML=list.length?list.map(i=>cardHTML(sub,DATA[sub].items.indexOf(i))).join(''):'<p class="empty">Item tidak ditemukan.</p>';
+    };
+    draw(DATA[sub].items);
+    $('#q').addEventListener('input',e=>{
+      const v=e.target.value.toLowerCase().trim();
+      draw(DATA[sub].items.filter(i=>(i.n+i.s).toLowerCase().includes(v)));
+    });
+  }
+  if(page==='harga'){                      // accordion harga
+    document.querySelectorAll('.acc button').forEach(b=>b.addEventListener('click',()=>{
+      const a=b.parentElement; a.classList.toggle('open');
+      b.setAttribute('aria-expanded',a.classList.contains('open'));
+    }));
+  }
+}
+addEventListener('hashchange',route);
+
+/* ---------- detail produk (popup) ---------- */
+const modal=$('#modal');
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');
+  if(c){const k=c.dataset.cat,i=+c.dataset.idx,it=DATA[k].items[i];
+    $('#mb').innerHTML=`<div class="mimg">${img(it.f,esc(it.n),k,i)}</div>
+      <small class="mk">${DATA[k].nama}</small><h2>${esc(it.n)}</h2>
+      <div class="mp">${it.h}</div><p class="ms">${esc(it.s)}</p><p class="md">${esc(it.d)}</p>
+      <a class="btn p" target="_blank" rel="noopener" href="https://wa.me/${KONTAK.waNum}?text=${encodeURIComponent('Halo, saya tertarik dengan '+it.n)}">Tanya via WhatsApp</a>
+      <p class="mn">Harga & stok dapat berubah. Khusus 18+.</p>`;
+    modal.classList.add('show');return}
+  if(e.target.closest('[data-close]'))modal.classList.remove('show');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+/* ---------- ALUR 1: age gate lalu mulai ---------- */
+const gate=$('#gate');
+let ok=false; try{ok=sessionStorage.getItem('bs18')==='1'}catch(e){}
+if(!ok) gate.classList.add('show');
+$('#yes').onclick=()=>{try{sessionStorage.setItem('bs18','1')}catch(e){} gate.classList.remove('show')};
+route();
+</script>
+</body>
+</html>
